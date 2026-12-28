@@ -52,7 +52,7 @@ h1, h2, h3 { font-family: var(--titulo); color: var(--branco); text-wrap: balanc
   background: linear-gradient(to bottom, transparent 30vw, var(--preto) 66vw);
 }
 .capa-conteudo { padding: 0 var(--margem) 24px; position: relative; margin-top: -64px; }
-.logo { width: 132px; height: auto; mix-blend-mode: lighten; margin-left: -4px; }
+.logo { width: 156px; height: auto; mix-blend-mode: lighten; margin: 0 0 16px -4px; }
 .capa h1 {
   font-size: clamp(3rem, 15vw, 7.5rem); font-weight: 900; font-style: italic;
   line-height: .86; text-transform: uppercase; letter-spacing: -.01em;
@@ -68,7 +68,7 @@ h1, h2, h3 { font-family: var(--titulo); color: var(--branco); text-wrap: balanc
   .capa::after { background: linear-gradient(to right, var(--preto) 32%, transparent 62%), linear-gradient(to top, var(--preto), transparent 22%); }
   .capa-conteudo { margin: 0 auto; width: 100%; max-width: 1240px; padding-block: 32px; }
   .capa-texto { max-width: 500px; }
-  .logo { width: 210px; }
+  .logo { width: 250px; }
   .capa h1 { font-size: clamp(4rem, 9.2vw, 7.5rem); }
 }
 

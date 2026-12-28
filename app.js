@@ -101,7 +101,7 @@ function montarPagina() {
   const mapa = linkLoja(LOJA.mapa, "Como chegar");
   const insta = linkLoja(LOJA.instagram, "Instagram");
   const zap = LOJA.whatsapp.replace(/\D/g, "");
-  $("#rodape-links").innerHTML = linkLoja(zap && "https://wa.me/" + zap, "WhatsApp " + zap.replace(/^55(\d\d)(\d{4,5})(\d{4})$/, "($1) $2-$3")) + insta + mapa;
+  $("#rodape-links").innerHTML = linkLoja(zap && "https://wa.me/" + zap, "WhatsApp") + insta + mapa;
   $("#rodape").textContent = [LOJA.nome, LOJA.endereco, LOJA.horario].filter(Boolean).join(" | ");
 
   const marcar = () => {

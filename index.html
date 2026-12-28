@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Jitsu Burguer | Cardápio e pedidos</title>
+  <meta name="description" content="Hambúrgueres artesanais. Monte seu pedido e envie pelo WhatsApp.">
+  <meta name="theme-color" content="#010101">
+  <meta property="og:title" content="Jitsu Burguer | Hambúrgueres artesanais">
+  <meta property="og:description" content="Monte seu pedido e envie pelo WhatsApp.">
+  <meta property="og:image" content="https://willyananjos.github.io/jitsu-burguer/img/logo.jpg">
+  <meta property="og:url" content="https://willyananjos.github.io/jitsu-burguer/">
+  <link rel="icon" href="img/logo.jpg">
+  <link rel="preload" as="image" href="img/capa.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,800;1,900&family=Barlow:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <p id="aviso-config" class="aviso-config" hidden>Falta o WhatsApp da loja: preencha em <b>config.js</b> antes de divulgar.</p>
+
+  <header class="capa">
+    <img class="capa-foto" src="img/capa.jpg" alt="Combo Mata Leão: hambúrguer de carneiro, batata frita e Coca-Cola lata" width="1536" height="1024">
+    <div class="capa-conteudo">
+      <img class="logo" src="img/logo.jpg" alt="Jitsu Burguer, hambúrgueres artesanais" width="560" height="606">
+      <div class="capa-texto">
+        <h1>Finalize a sua fome</h1>
+        <p id="capa-info"></p>
+        <button class="botao" id="capa-botao" type="button"></button>
+        <div class="links-loja" id="capa-links"></div>
+      </div>
+    </div>
+    <button class="botao-pedidos" id="abrir-pedidos" type="button" hidden>Meus pedidos</button>
+  </header>
+
+  <nav class="abas" aria-label="Categorias"><div id="abas" class="abas-lista"></div></nav>
+
+  <main id="cardapio"><noscript>Ative o JavaScript para ver o cardápio.</noscript></main>
+
+  <footer class="rodape"><p id="rodape"></p><div class="links-loja" id="rodape-links"></div></footer>
+
+  <button class="barra-sacola" id="barra-sacola" type="button" hidden>
+    <span class="barra-qtd" id="barra-qtd"></span>
+    <span>Ver sacola</span>
+    <strong id="barra-total"></strong>
+  </button>
+
+  <dialog id="dlg-item" class="folha folha-item" aria-labelledby="titulo-item"></dialog>
+  <dialog id="dlg-sacola" class="folha folha-sacola" aria-labelledby="titulo-sacola"></dialog>
+  <div id="anuncio" class="so-leitor" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

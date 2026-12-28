@@ -1,0 +1,9 @@
+# Só o que o site usa vai para o repositório.
+# As fotos originais ficam no computador; o site usa as versões leves de img/.
+/*
+!/.gitignore
+!/index.html
+!/style.css
+!/app.js
+!/config.js
+!/img/

@@ -39,11 +39,14 @@ function precoUnitario(l) {
 const subtotal = () => sacola.reduce((s, l) => s + precoUnitario(l) * l.qtd, 0);
 const quantidade = () => sacola.reduce((s, l) => s + l.qtd, 0);
 
+const localEntrega = () => LOJA.bairros.find((b) => b.nome === cliente.bairro);
+const nomeBairro = () => (localEntrega()?.pedirBairro ? cliente.outroBairro : cliente.bairro).trim();
+
 // null = taxa ainda não definida
 function taxa() {
   if (cliente.modo === "retirada") return 0;
   if (LOJA.bairros.length) {
-    const b = LOJA.bairros.find((x) => x.nome === cliente.bairro);
+    const b = localEntrega();
     return b ? cent(b.taxa) : null;
   }
   return LOJA.taxaEntrega == null ? null : cent(LOJA.taxaEntrega);
@@ -249,7 +252,7 @@ function htmlTotais() {
   const t = taxa();
   const retirada = cliente.modo === "retirada";
   return `<div class="totais" id="totais"><div><span>Subtotal</span><span>${fmt(subtotal())}</span></div>
-    ${retirada ? "" : `<div><span>Taxa de entrega</span><span>${t === null ? (LOJA.bairros.length ? "Escolha o bairro" : "A confirmar") : t ? fmt(t) : "Grátis"}</span></div>`}
+    ${retirada ? "" : `<div><span>Taxa de entrega</span><span>${t === null ? (LOJA.bairros.length ? "Escolha o local" : "A confirmar") : t ? fmt(t) : "Grátis"}</span></div>`}
     <div class="total"><span>${t === null ? "Total sem a taxa" : "Total"}</span><span>${fmt(subtotal() + (t || 0))}</span></div></div>`;
 }
 function telaSacola() {
@@ -284,8 +287,8 @@ function telaEntrega() {
       ${LOJA.aceitaRetirada ? `<fieldset><legend>Como você quer receber?</legend><div class="modos">${radio("modo", "entrega", "Entrega")}${radio("modo", "retirada", "Retirar na loja")}</div></fieldset>` : ""}
       ${campo("nome", "Seu nome", 'autocomplete="name"')}
       <div id="endereco">
-        ${LOJA.bairros.length ? `<label class="campo"><span>Bairro</span><select name="bairro"><option value="">Selecione</option>${LOJA.bairros.map((b) =>
-          `<option value="${esc(b.nome)}" ${b.nome === cliente.bairro ? "selected" : ""}>${esc(b.nome)} (${fmt(cent(b.taxa))})</option>`).join("")}</select></label>`
+        ${LOJA.bairros.length ? `<label class="campo"><span>Local de entrega</span><select name="bairro"><option value="">Selecione</option>${LOJA.bairros.map((b) =>
+          `<option value="${esc(b.nome)}" ${b.nome === cliente.bairro ? "selected" : ""}>${esc(b.nome)} (${fmt(cent(b.taxa))})</option>`).join("")}</select></label><div id="outro-bairro">${campo("outroBairro", "Qual é o bairro?", 'autocomplete="address-level3"')}</div>`
           : campo("bairro", "Bairro", 'autocomplete="address-level3"')}
         ${campo("rua", "Rua", 'autocomplete="address-line1"')}
         <div class="dupla">${campo("numero", "Número")}${campo("complemento", "Complemento (opcional)")}</div>
@@ -302,6 +305,7 @@ function telaEntrega() {
 function ajustarEntrega() {
   $("#endereco").hidden = cliente.modo === "retirada";
   $("#local-retirada").hidden = cliente.modo !== "retirada";
+  $("#outro-bairro")?.toggleAttribute("hidden", !localEntrega()?.pedirBairro);
   $("#troco").hidden = cliente.pagamento !== "Dinheiro";
   $("#totais").outerHTML = htmlTotais();
 }
@@ -326,7 +330,8 @@ function validar() {
   const exigir = (nome, msg) => { if (!cliente[nome]?.trim()) erros.push([nome, msg]); };
   exigir("nome", "Informe seu nome.");
   if (cliente.modo === "entrega") {
-    if (LOJA.bairros.length && !LOJA.bairros.some((b) => b.nome === cliente.bairro)) erros.push(["bairro", "Escolha o bairro."]);
+    if (LOJA.bairros.length && !localEntrega()) erros.push(["bairro", "Escolha o local de entrega."]);
+    else if (localEntrega()?.pedirBairro) exigir("outroBairro", "Informe o bairro.");
     else exigir("bairro", "Informe o bairro.");
     exigir("rua", "Informe a rua.");
     exigir("numero", "Informe o número.");
@@ -364,7 +369,7 @@ function montarMensagem(numero, data) {
   if (c.modo === "entrega") {
     m.push("*ENTREGAR EM*", `${c.rua.trim()}, ${c.numero.trim()}`);
     if (c.complemento?.trim()) m.push(`Complemento: ${c.complemento.trim()}`);
-    m.push(`Bairro: ${c.bairro.trim()}`);
+    m.push(`Bairro: ${nomeBairro()}`);
     if (c.referencia?.trim()) m.push(`Referência: ${c.referencia.trim()}`);
   } else m.push("*RETIRAR NA LOJA*");
   m.push("", `*Cliente:* ${c.nome.trim()}`, `*Pagamento:* ${c.pagamento}`);

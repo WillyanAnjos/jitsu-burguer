@@ -22,8 +22,11 @@ const LOJA = {
 
   // Taxa por bairro. Se preencher, o cliente escolhe o bairro numa lista
   // e a taxa única acima é ignorada.
-  // Exemplo: [{ nome: "Centro", taxa: 4 }, { nome: "Boa Vista", taxa: 6 }]
-  bairros: [],
+  // pedirBairro: true faz o cliente escrever o nome do bairro.
+  bairros: [
+    { nome: "Loteamento Conceição", taxa: 3 },
+    { nome: "Demais localidades", taxa: 5, pedirBairro: true },
+  ],
 
   aceitaRetirada: true,
   pagamentos: ["Pix", "Cartão de crédito", "Cartão de débito", "Dinheiro"],

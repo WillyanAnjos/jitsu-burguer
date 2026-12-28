@@ -39,7 +39,7 @@ const MOLHOS = ["Maionese", "Ketchup", "Barbecue"];
 const CATEGORIAS = [
   { id: "combos", nome: "Combos", texto: "Hambúrguer, batata frita e Coca-Cola lata." },
   { id: "burgers", nome: "Hambúrgueres", texto: "Do faixa branca ao faixa preta: escolha até onde vai a sua fome." },
-  { id: "acompanhamentos", nome: "Acompanhamentos", texto: "" },
+  { id: "acompanhamentos", nome: "Acompanhamentos", aba: "Extras", texto: "" },
   { id: "bebidas", nome: "Bebidas", texto: "" },
 ];
 

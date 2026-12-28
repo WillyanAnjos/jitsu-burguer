@@ -92,7 +92,7 @@ function montarPagina() {
     botao.dataset.item = destaque.id;
   } else botao.hidden = true;
 
-  $("#abas").innerHTML = CATEGORIAS.map((c) => `<a href="#${c.id}">${esc(c.nome)}</a>`).join("");
+  $("#abas").innerHTML = CATEGORIAS.map((c) => `<a href="#${c.id}">${esc(c.aba || c.nome)}</a>`).join("");
   $("#cardapio").innerHTML = CATEGORIAS.map((c) => {
     const estilo = c.id === "combos" || c.id === "burgers" ? c.id : "simples";
     return `<section class="secao" id="${c.id}"><h2>${esc(c.nome)}</h2>${c.texto ? `<p>${esc(c.texto)}</p>` : ""}
@@ -100,7 +100,6 @@ function montarPagina() {
   }).join("");
   const mapa = linkLoja(LOJA.mapa, "Como chegar");
   const insta = linkLoja(LOJA.instagram, "Instagram");
-  $("#capa-links").innerHTML = insta + mapa;
   const zap = LOJA.whatsapp.replace(/\D/g, "");
   $("#rodape-links").innerHTML = linkLoja(zap && "https://wa.me/" + zap, "WhatsApp " + zap.replace(/^55(\d\d)(\d{4,5})(\d{4})$/, "($1) $2-$3")) + insta + mapa;
   $("#rodape").textContent = [LOJA.nome, LOJA.endereco, LOJA.horario].filter(Boolean).join(" | ");
@@ -113,7 +112,7 @@ function montarPagina() {
       const ativa = a.hash === "#" + atual.id;
       if (ativa === a.hasAttribute("aria-current")) return;
       a.toggleAttribute("aria-current", ativa);
-      if (ativa) $("#abas").scrollTo({ left: a.offsetLeft - 60, behavior: "smooth" });
+      if (ativa) $("#abas").scrollTo({ left: a.offsetLeft - 60 });
     });
   };
   addEventListener("scroll", marcar, { passive: true });
@@ -443,6 +442,12 @@ const acoes = {
   voltar, enviar, repetir,
 };
 document.addEventListener("click", (e) => {
+  const aba = e.target.closest("#abas a");
+  if (aba) { // salto direto, sem encher o histórico do botão Voltar
+    e.preventDefault();
+    $(aba.hash).scrollIntoView();
+    return;
+  }
   const acao = e.target.closest("[data-acao]");
   if (acao) return acoes[acao.dataset.acao](Number(acao.dataset.i));
   const item = e.target.closest("[data-item]");

@@ -15,7 +15,7 @@
 }
 
 * { box-sizing: border-box; margin: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
+html { scroll-padding-top: 54px; -webkit-text-size-adjust: 100%; }
 html:has(dialog[open]) { overflow: hidden; }
 body {
   background: var(--preto); color: var(--texto);
@@ -73,7 +73,7 @@ h1, h2, h3 { font-family: var(--titulo); color: var(--branco); text-wrap: balanc
 }
 
 /* ---------- Abas ---------- */
-.abas { position: sticky; top: 0; z-index: 10; background: var(--preto); border-bottom: 1px solid var(--linha); }
+.abas { position: sticky; top: 0; z-index: 10; background: var(--carvao); border-bottom: 1px solid var(--linha); }
 .abas-lista { display: flex; gap: 24px; overflow-x: auto; scrollbar-width: none; max-width: 1240px; margin: 0 auto; padding: 0 var(--margem); }
 .abas-lista::-webkit-scrollbar { display: none; }
 .abas a {
@@ -81,6 +81,8 @@ h1, h2, h3 { font-family: var(--titulo); color: var(--branco); text-wrap: balanc
   border-bottom: 3px solid transparent;
 }
 .abas a[aria-current] { color: var(--branco); border-color: var(--vermelho); }
+/* No celular as quatro categorias cabem na tela, sem arrastar */
+@media (max-width: 599px) { .abas-lista { gap: 12px; justify-content: space-between; } }
 
 /* ---------- Seções ---------- */
 main { max-width: 1240px; margin: 0 auto; padding: 0 var(--margem); }

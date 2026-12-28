@@ -228,8 +228,23 @@ input[type=radio], input[type=checkbox] { width: 22px; height: 22px; accent-colo
 .qtd button { width: 44px; height: 50px; font-size: 1.5rem; color: var(--branco); }
 .qtd b { min-width: 24px; text-align: center; color: var(--branco); font-variant-numeric: tabular-nums; }
 
+/* Confirmação */
+.confirma {
+  width: min(calc(100% - 32px), 400px); margin: auto; padding: 24px 20px 20px; border: 0; border-top: 4px solid var(--vermelho);
+  border-radius: 16px; background: var(--carvao-2); color: var(--texto); text-align: center;
+}
+.confirma[open] { animation: subir .2s ease-out; }
+.confirma::backdrop { background: rgb(0 0 0 / .78); }
+.confirma h2 { font-size: 1.9rem; font-weight: 700; line-height: 1.05; }
+.confirma p { margin-top: 8px; }
+.confirma-acoes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
+.confirma-acoes .botao { padding-inline: 10px; }
+.confirma .secundario { background: var(--linha); }
+.confirma .secundario:hover { background: #4b3c3d; }
+
 /* Sacola */
 .sacola-topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 12px 12px 16px; border-bottom: 1px solid var(--linha); }
+.sacola-topo .limpar { margin-left: auto; }
 .sacola-topo h2 { font-size: 1.75rem; font-weight: 700; }
 .sacola-corpo { padding: 4px 16px 24px; }
 .linha { display: grid; grid-template-columns: 68px 1fr; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--linha); }
@@ -241,7 +256,7 @@ input[type=radio], input[type=checkbox] { width: 22px; height: 22px; accent-colo
 .linha .controles { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
 .linha .qtd button { height: 44px; }
 .link { color: var(--branco); text-decoration: underline; text-underline-offset: 3px; min-height: 44px; padding: 0 6px; font-weight: 600; }
-.vazio { padding: 40px 0; text-align: center; }
+.vazio { padding: 40px 24px; text-align: center; }
 .vazio .botao { margin-top: 18px; }
 .totais { display: grid; gap: 4px; margin-bottom: 12px; }
 .totais div { display: flex; justify-content: space-between; gap: 12px; }

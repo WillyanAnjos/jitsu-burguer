@@ -47,6 +47,14 @@
 
   <dialog id="dlg-item" class="folha folha-item" aria-labelledby="titulo-item"></dialog>
   <dialog id="dlg-sacola" class="folha folha-sacola" aria-labelledby="titulo-sacola"></dialog>
+  <dialog id="dlg-limpar" class="confirma" aria-labelledby="titulo-limpar" aria-describedby="texto-limpar">
+    <h2 id="titulo-limpar">Limpar a sacola?</h2>
+    <p id="texto-limpar"></p>
+    <div class="confirma-acoes">
+      <button class="botao secundario" type="button" data-acao="manter-sacola" autofocus>Manter itens</button>
+      <button class="botao" type="button" data-acao="limpar-sacola">Limpar sacola</button>
+    </div>
+  </dialog>
   <div id="anuncio" class="so-leitor" aria-live="polite"></div>
 
   <script src="config.js"></script>

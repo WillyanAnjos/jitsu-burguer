@@ -151,6 +151,7 @@ function fecharTudo() {
 }
 function mostrar() {
   const tela = history.state?.tela;
+  if (dlgLimpar.open) dlgLimpar.close();
   if (tela === "item" && !rascunho) return fecharTudo();
   const alvo = tela === "item" ? dlgItem : tela ? dlgSacola : null;
   for (const d of [dlgItem, dlgSacola]) if (d !== alvo && d.open) d.close();
@@ -244,8 +245,8 @@ function salvarItem() {
 }
 
 /* ---------- Sacola ---------- */
-const topo = (titulo, volta) => `<div class="sacola-topo">${volta ? '<button class="link" type="button" data-acao="voltar">Voltar</button>' : ""}
-  <h2 id="titulo-sacola">${titulo}</h2><button class="fechar" type="button" data-acao="fechar" aria-label="Fechar">×</button></div>`;
+const topo = (titulo, volta, extra = "") => `<div class="sacola-topo">${volta ? '<button class="link" type="button" data-acao="voltar">Voltar</button>' : ""}
+  <h2 id="titulo-sacola">${titulo}</h2>${extra}<button class="fechar" type="button" data-acao="fechar" aria-label="Fechar">×</button></div>`;
 
 function htmlTotais() {
   const t = taxa();
@@ -255,7 +256,7 @@ function htmlTotais() {
     <div class="total"><span>${t === null ? "Total sem a taxa" : "Total"}</span><span>${fmt(subtotal() + (t || 0))}</span></div></div>`;
 }
 function telaSacola() {
-  dlgSacola.innerHTML = topo("Sua sacola") + (sacola.length ? `
+  dlgSacola.innerHTML = topo("Sua sacola", false, sacola.length ? '<button class="link limpar" type="button" data-acao="pedir-limpar">Limpar</button>' : "") + (sacola.length ? `
     <div class="rolagem"><div class="sacola-corpo">
       ${sacola.map((l, i) => {
         const p = produto(l.id);
@@ -272,6 +273,21 @@ function telaSacola() {
     : `<div class="rolagem"><div class="sacola-corpo vazio"><p>Sua sacola está vazia. Escolha um hambúrguer para começar.</p>
       <button class="botao" type="button" data-acao="fechar">Ver cardápio</button></div></div>`);
 }
+
+const dlgLimpar = $("#dlg-limpar");
+function pedirLimpar() {
+  const n = quantidade();
+  $("#texto-limpar").textContent = n === 1 ? "O item que você escolheu será removido." : `Os ${n} itens que você escolheu serão removidos.`;
+  dlgLimpar.showModal();
+}
+function limparSacola() {
+  dlgLimpar.close();
+  sacola = [];
+  salvarSacola();
+  telaSacola();
+  $("#anuncio").textContent = "Sacola limpa";
+}
+dlgLimpar.addEventListener("click", (e) => { if (e.target === dlgLimpar) dlgLimpar.close(); });
 
 /* ---------- Entrega e pagamento ---------- */
 const campo = (nome, rotulo, extra = "") => `<label class="campo"><span>${rotulo}</span>
@@ -439,6 +455,9 @@ const acoes = {
   mais: (i) => mudarQtd(i, 1),
   menos: (i) => mudarQtd(i, -1),
   fechar: fecharTudo,
+  "pedir-limpar": pedirLimpar,
+  "limpar-sacola": limparSacola,
+  "manter-sacola": () => dlgLimpar.close(),
   voltar, enviar, repetir,
 };
 document.addEventListener("click", (e) => {
